@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Carregando...</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    .box {
+      text-align: center;
+    }
+
+    .loader {
+      border: 6px solid #1e293b;
+      border-top: 6px solid #38bdf8;
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      background: #38bdf8;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    p {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>Atualizando sistema...</h1>
+  <div class="loader"></div>
+  <p>Aguarde alguns segundos...</p>
+
+  <button onclick="tocarAudio()">Continuar</button>
+</div>
+
+<audio id="audio" loop>
+  <source src="audio.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function tocarAudio() {
+    let audio = document.getElementById("audio");
+    audio.play();
+
+    // para após 5 minutos
+    setTimeout(() => {
+      audio.pause();
+    }, 300000);
+  }
+
+  // aviso ao tentar sair
+  window.onbeforeunload = function () {
+    return "Tem certeza que deseja sair?";
+  };
+</script>
+
+</body>
+</html>
